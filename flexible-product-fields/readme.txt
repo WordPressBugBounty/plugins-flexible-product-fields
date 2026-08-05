@@ -1,11 +1,11 @@
 === Flexible Product Fields (WooCommerce Product Addons) - WooCommerce Product Page Editor ===
 Contributors: wpdesk,dyszczo,grola,piotrpo,marcinkolanko,mateuszgbiorczyk,sebastianpisula,bartj,amisiewicz
 Donate link: https://www.wpdesk.net/sk/flexible-product-fields-pro/
-Tags: woocommerce customize product, woocommerce product addons, woocommerce product options, woocommerce custom product, woocommerce custom fields
+Tags: woocommerce, custom fields, woocommerce product options, dynamic fields, extra options
 Requires at least: 5.8
 Tested up to: 7.0
 Requires PHP: 7.4
-Stable tag: 2.14.7
+Stable tag: 2.14.8
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -336,6 +336,9 @@ Please report security bugs found in the source code of the Flexible Product Fie
 Update the plugin to get the current version compatible with the newest WordPress and WooCommerce.
 
 == Changelog ==
+
+= 2.14.8 - 2026-08-05 =
+* Added support for WooCommerce 11.0
 
 = 2.14.7 - 2026-06-21 =
 * Added support for WooCommerce 10.9
