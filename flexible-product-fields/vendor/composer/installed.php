@@ -1,9 +1,9 @@
 <?php return array(
     'root' => array(
         'name' => 'wpdesk/flexible-product-fields',
-        'pretty_version' => '2.14.9',
-        'version' => '2.14.9.0',
-        'reference' => 'eb13e843cfc76e4143da97efabbbf70cdef5f2c7',
+        'pretty_version' => '2.14.10',
+        'version' => '2.14.10.0',
+        'reference' => '9b11abb7c905e7c587b595f2857f1bf873977c81',
         'type' => 'library',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
@@ -20,9 +20,9 @@
             'dev_requirement' => false,
         ),
         'wpdesk/flexible-product-fields' => array(
-            'pretty_version' => '2.14.9',
-            'version' => '2.14.9.0',
-            'reference' => 'eb13e843cfc76e4143da97efabbbf70cdef5f2c7',
+            'pretty_version' => '2.14.10',
+            'version' => '2.14.10.0',
+            'reference' => '9b11abb7c905e7c587b595f2857f1bf873977c81',
             'type' => 'library',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),

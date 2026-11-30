@@ -25,9 +25,10 @@
 	);
 	if ( $value && is_array( $value ) ) {
 		foreach ( $value as $value_item ) {
+			$option = '<option value="' . esc_attr( $value_item ) . '"';
 			$output = str_replace(
-				'<option value="' . $value_item . '"',
-				'<option value="' . $value_item . '" selected',
+				$option,
+				$option . ' selected',
 				$output
 			);
 		}

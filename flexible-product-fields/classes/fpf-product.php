@@ -5,6 +5,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 use WPDesk\FPF\Free\Field\TemplateArgs;
+use WPDesk\FPF\Free\Field\Type\FileType;
 use WPDesk\FPF\Free\Service\TemplateFinder\TemplateFinder;
 use WPDesk\FPF\Free\Service\TemplateFinder\Collections\TemplateCollection;
 use WPDesk\FPF\Free\Block\Settings\BlockTemplateSettings;
@@ -216,7 +217,7 @@ class FPF_Product {
 	public function create_fields_for_product( $product, $hook, ?BlockTemplateSettings $block_settings = null ): array {
 		$fields = $this->get_translated_fields_for_product( $product, $hook, $block_settings );
 		foreach ( $fields['fields'] as $field ) {
-			$fields['display_fields'][] = $this->create_field( $field, $product );
+			$fields['display_fields'][] = $this->create_field( $field, $product, is_string( $hook ) && $block_settings === null );
 		}
 		return $fields;
 	}
@@ -224,11 +225,12 @@ class FPF_Product {
 	/**
 	 * @param array $field
 	 * @param WC_Product $product
+	 * @param bool $allow_prefill Whether the caller allows request values for a classic product form.
 	 *
 	 * @return string
 	 * @internal
 	 */
-	public function create_field( array $field, WC_Product $product ) {
+	public function create_field( array $field, WC_Product $product, bool $allow_prefill = false ) {
 		$field_type = $this->get_field_type( $field['type'] );
 
 		// Use alternative template for date fields with range selection enabled
@@ -236,12 +238,20 @@ class FPF_Product {
 			$field_type['template_file'] = 'date-range';
 		}
 
-		$template_vars = $field_type['type_object']->get_field_template_vars( $field );
+		$allow_prefill                   = $allow_prefill && $this->is_classic_product_form( $product );
+		$field['_allow_request_prefill'] = $allow_prefill;
+		$type                            = $field_type['type_object'];
+		$template_vars                   = $type->get_field_template_vars( $field );
+		if ( ! $allow_prefill && $type instanceof FileType ) {
+			// Older PRO versions still read upload display values directly from POST.
+			$template_vars['value_filenames']   = [];
+			$template_vars['value_request_ids'] = [];
+		}
 
-		$template_vars['value'] = $field_type['type_object']->get_field_value( $field['id'], true );
+		$template_vars['value'] = $allow_prefill && ! ( $type instanceof FileType ) ? $type->get_field_value( $field['id'], true ) : null;
 		$template_vars['args']  = ( new TemplateArgs() )->parse_field_args(
 			$field_type,
-			$field_type['type_object'],
+			$type,
 			$field,
 			$this->product_price,
 			$product
@@ -251,6 +261,27 @@ class FPF_Product {
 			'fields/' . $field_type['template_file'],
 			$template_vars
 		);
+	}
+
+	private function is_classic_product_form( WC_Product $product ): bool {
+		// The add-to-cart button hooks are also fired by WooCommerce blocks.
+		return is_singular( 'product' )
+			&& get_queried_object_id() === $product->get_id()
+			&& doing_action( 'woocommerce_single_product_summary' )
+			&& ! doing_filter( 'the_content' )
+			&& ! ( function_exists( 'wp_is_block_theme' ) && wp_is_block_theme() )
+			&& ! $this->is_rendering_block();
+	}
+
+	private function is_rendering_block(): bool {
+		// The render_block filter runs after the block's render callback.
+		foreach ( debug_backtrace( DEBUG_BACKTRACE_IGNORE_ARGS ) as $frame ) { // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_debug_backtrace -- Detect the active block render, without collecting arguments.
+			if ( ( $frame['class'] ?? null ) === \WP_Block::class && $frame['function'] === 'render' ) {
+				return true;
+			}
+		}
+
+		return false;
 	}
 
 	/**

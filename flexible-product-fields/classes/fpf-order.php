@@ -37,9 +37,10 @@ class FPF_Order {
 	 * @param WC_Order_Item $order_item
 	 */
 	public function woocommerce_order_item_display_meta_value( $display_value, $meta, $order_item ) {
-		/*
-		revert sanitize function for display_value https://github.com/woocommerce/woocommerce/commit/2e08bfdb3369bbb51161455b55567ebf334244d0#diff-71b4f7d1db1e3924579021706e3575e6
-		*/
+		if ( ! $order_item instanceof WC_Order_Item_Product ) {
+			return $display_value;
+		}
+
 		$display_value = $meta->value;
 
 		$attribute_key = str_replace( 'attribute_', '', $meta->key );
@@ -50,6 +51,27 @@ class FPF_Order {
 			}
 		}
 
-		return $display_value;
+		$value = (string) $display_value;
+		if ( wp_strip_all_tags( $value ) === trim( $value ) ) {
+			return esc_html( $value );
+		}
+
+		// Legacy values have no field type. Allow file links and simple formatting without class or ID attributes.
+		return wp_kses(
+			$value,
+			[
+				'a'      => [
+					'href'   => true,
+					'target' => true,
+					'rel'    => true,
+				],
+				'b'      => [],
+				'br'     => [],
+				'em'     => [],
+				'i'      => [],
+				'span'   => [],
+				'strong' => [],
+			]
+		);
 	}
 }

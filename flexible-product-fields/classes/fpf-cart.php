@@ -15,6 +15,8 @@ use WPDesk\FPF\Free\Field\Type\RadioColorsType;
 use WPDesk\FPF\Free\Field\Type\MultiselectType;
 use WPDesk\FPF\Free\Field\Type\MultiCheckboxType;
 use WPDesk\FPF\Free\Field\Type\MultiImagesType;
+use WPDesk\FPF\Free\Field\Type\TextType;
+use WPDesk\FPF\Free\Field\Type\TextareaType;
 
 /**
  * Handles WooCommerce add to cart.
@@ -406,11 +408,15 @@ class FPF_Cart {
 		}
 
 		foreach ( $fields as $field ) {
-			$name         = $field['name'];
+			$display = $field['display'] ?? '';
+			if ( in_array( $field['type'] ?? '', [ TextType::FIELD_TYPE, TextareaType::FIELD_TYPE ], true ) ) {
+				$display = esc_html( (string) ( $display ?: $field['value'] ) );
+			}
+
 			$other_data[] = [
-				'name'    => $name,
+				'name'    => $field['name'],
 				'value'   => $field['value'],
-				'display' => $field['display'] ?? '',
+				'display' => $display,
 			];
 		}
 
