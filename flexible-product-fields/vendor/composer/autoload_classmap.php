@@ -372,6 +372,7 @@ return array(
     'WPDesk\\FPF\\Free\\Service\\TemplateFinder\\TemplateFinder' => $baseDir . '/src/Service/TemplateFinder/TemplateFinder.php',
     'WPDesk\\FPF\\Free\\Service\\TemplateFinder\\TemplateFinderCache' => $baseDir . '/src/Service/TemplateFinder/TemplateFinderCache.php',
     'WPDesk\\FPF\\Free\\Service\\TemplateFinder\\TemplateQuery' => $baseDir . '/src/Service/TemplateFinder/TemplateQuery.php',
+    'WPDesk\\FPF\\Free\\Service\\TemplateFinder\\TemplateQueryCacheInvalidation' => $baseDir . '/src/Service/TemplateFinder/TemplateQueryCacheInvalidation.php',
     'WPDesk\\FPF\\Free\\Settings\\FieldListSearchModifier' => $baseDir . '/src/Settings/FieldListSearchModifier.php',
     'WPDesk\\FPF\\Free\\Settings\\FieldsGroup' => $baseDir . '/src/Settings/FieldsGroup.php',
     'WPDesk\\FPF\\Free\\Settings\\Form\\FormIntegration' => $baseDir . '/src/Settings/Form/FormIntegration.php',

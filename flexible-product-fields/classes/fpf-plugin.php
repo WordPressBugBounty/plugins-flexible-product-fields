@@ -14,6 +14,7 @@ use VendorFPF\WPDesk\View\Renderer\SimplePhpRenderer;
 use WPDesk\FPF\Free\Marketing\SupportPage;
 use WPDesk\FPF\Free\Service\TemplateFinder\TemplateFinder;
 use WPDesk\FPF\Free\Service\TemplateFinder\TemplateQuery;
+use WPDesk\FPF\Free\Service\TemplateFinder\TemplateQueryCacheInvalidation;
 use WPDesk\FPF\Free\Block\Settings\BlockTemplateSettings;
 use WPDesk\FPF\Free\Service\BookingCartFormatter;
 use WPDesk\FPF\Free\Service\FieldsDisplayerInterface;
@@ -262,16 +263,15 @@ class Flexible_Product_Fields_Plugin extends VendorFPF\WPDesk\PluginBuilder\Plug
 		new WPDesk_Flexible_Product_Fields_Tracker();
 		$this->fpf_product_price  = new FPF_Product_Price();
 		$this->fpf_product_fields = new FPF_Product_Fields( $this );
-		$this->template_finder    = new TemplateFinder(
-			new TemplateQuery(),
-			$this->fpf_product_fields
-		);
+		$template_query           = new TemplateQuery();
+		$this->template_finder    = new TemplateFinder( $template_query, $this->fpf_product_fields );
 		$this->booking_formatter  = new BookingCartFormatter( $this->fpf_product_price );
 		$this->fpf_product        = new FPF_Product( $this, $this->fpf_product_fields, $this->fpf_product_price, $this->renderer );
 		$this->fpf_cart           = new FPF_Cart( $this, $this->fpf_product_fields, $this->fpf_product, $this->fpf_product_price, $this->booking_formatter );
 		$this->fpf_post_type      = new FPF_Post_Type( $this, $this->fpf_product_fields, $this->renderer );
 		$this->fields_displayer   = new FieldsDisplayer( $this->renderer, $this->fpf_product );
 		$this->fpf_product->set_displayer( $this->fields_displayer );
+		$this->add_hookable( new TemplateQueryCacheInvalidation( $template_query ) );
 		$this->add_hookable( new FPF_Add_To_Cart_Filters( $this->fpf_product ) );
 
 		new FPF_Order( $this );

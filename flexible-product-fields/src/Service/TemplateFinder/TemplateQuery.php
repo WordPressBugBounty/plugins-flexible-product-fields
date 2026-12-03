@@ -17,9 +17,14 @@ class TemplateQuery {
 	private const TEMPLATE_POST_TYPE = 'fpf_fields';
 	private const META_KEY_ASSIGN_TO = '_assign_to';
 	private const META_KEY_SECTION   = '_section';
+	private const CACHE_GROUP        = 'fpf_template_query';
 
 	public function __construct() {
 		$this->query = new WP_Query();
+	}
+
+	public function invalidate_cache(): void {
+		\wp_cache_delete( 'last_changed', self::CACHE_GROUP );
 	}
 
 	public function set_section_hook( string $section_hook ): void {
@@ -34,6 +39,7 @@ class TemplateQuery {
 	public function get_templates( string $assign_to, array $meta_query_args = [] ): array {
 		$args = [
 			'post_type'      => self::TEMPLATE_POST_TYPE,
+			'post_status'    => $this->get_visible_post_statuses(),
 			'posts_per_page' => -1,
 			'meta_query'     => [ // phpcs:ignore WordPress.DB.SlowDBQuery
 				[
@@ -46,17 +52,17 @@ class TemplateQuery {
 			],
 		];
 
-		$cache_key     = 'fpf_template_query_' . md5( json_encode( $args ) );
-		$cached_result = \wp_cache_get( $cache_key );
+		// Include the generation in WP_Query's cache key as well.
+		$args['fpf_template_cache_generation'] = \wp_cache_get_last_changed( self::CACHE_GROUP );
+
+		$cache_key     = md5( (string) \wp_json_encode( [ $args, \is_admin(), \determine_locale() ] ) );
+		$cached_result = \wp_cache_get( $cache_key, self::CACHE_GROUP );
 
 		if ( $cached_result !== false ) {
 			return $cached_result;
 		}
 
 		$this->query->query( $args );
-		if ( $this->query->post_count === 0 ) {
-			return [];
-		}
 
 		$result = array_reduce(
 			$this->query->posts,
@@ -68,7 +74,8 @@ class TemplateQuery {
 			[]
 		);
 
-		\wp_cache_set( $cache_key, $result );
+		// Expire old generations without flushing the cache backend.
+		\wp_cache_set( $cache_key, $result, self::CACHE_GROUP, DAY_IN_SECONDS );
 		return $result;
 	}
 
@@ -81,6 +88,29 @@ class TemplateQuery {
 		$post->fields_meta = $this->prepare_fields_meta( $template_id ); /** @phpstan-ignore property.notFound */
 
 		return $post;
+	}
+
+	/**
+	 * @return string[]
+	 */
+	private function get_visible_post_statuses(): array {
+		$statuses  = [ 'publish' ];
+		$post_type = \get_post_type_object( self::TEMPLATE_POST_TYPE );
+
+		if ( ! $post_type instanceof \WP_Post_Type || ! \is_user_logged_in() ) {
+			return $statuses;
+		}
+
+		if ( \current_user_can( $post_type->cap->read_private_posts ) ) {
+			$statuses[] = 'private';
+		}
+
+		// Storefront AJAX also runs in an admin context.
+		if ( \is_admin() && ! \wp_doing_ajax() && \current_user_can( $post_type->cap->edit_others_posts ) ) {
+			return array_merge( $statuses, [ 'draft', 'pending', 'future' ] );
+		}
+
+		return $statuses;
 	}
 
 	/**

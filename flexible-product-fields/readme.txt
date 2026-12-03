@@ -5,7 +5,7 @@ Tags: woocommerce, custom fields, woocommerce product options, dynamic fields, e
 Requires at least: 5.8
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.14.10
+Stable tag: 2.14.11
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -336,6 +336,9 @@ Please report security bugs found in the source code of the Flexible Product Fie
 Update the plugin to get the current version compatible with the newest WordPress and WooCommerce.
 
 == Changelog ==
+
+= 2.14.11 - 2026-12-02 =
+* Improved performance by caching empty field group lookups and refreshing the cache when groups change
 
 = 2.14.10 - 2026-11-30 =
 * Added support for WordPress 7.2

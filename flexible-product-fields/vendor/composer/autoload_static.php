@@ -395,6 +395,7 @@ class ComposerStaticInit8a8a493b51ee3eb27f92df799f43ce78
         'WPDesk\\FPF\\Free\\Service\\TemplateFinder\\TemplateFinder' => __DIR__ . '/../..' . '/src/Service/TemplateFinder/TemplateFinder.php',
         'WPDesk\\FPF\\Free\\Service\\TemplateFinder\\TemplateFinderCache' => __DIR__ . '/../..' . '/src/Service/TemplateFinder/TemplateFinderCache.php',
         'WPDesk\\FPF\\Free\\Service\\TemplateFinder\\TemplateQuery' => __DIR__ . '/../..' . '/src/Service/TemplateFinder/TemplateQuery.php',
+        'WPDesk\\FPF\\Free\\Service\\TemplateFinder\\TemplateQueryCacheInvalidation' => __DIR__ . '/../..' . '/src/Service/TemplateFinder/TemplateQueryCacheInvalidation.php',
         'WPDesk\\FPF\\Free\\Settings\\FieldListSearchModifier' => __DIR__ . '/../..' . '/src/Settings/FieldListSearchModifier.php',
         'WPDesk\\FPF\\Free\\Settings\\FieldsGroup' => __DIR__ . '/../..' . '/src/Settings/FieldsGroup.php',
         'WPDesk\\FPF\\Free\\Settings\\Form\\FormIntegration' => __DIR__ . '/../..' . '/src/Settings/Form/FormIntegration.php',
