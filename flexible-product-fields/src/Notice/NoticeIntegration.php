@@ -37,7 +37,7 @@ class NoticeIntegration implements Hookable, HookablePluginDependant {
 	 * {@inheritdoc}
 	 */
 	public function hooks() {
-		add_filter( 'admin_init', [ $this, 'init_admin_notice' ] );
+		add_action( 'admin_init', [ $this, 'init_admin_notice' ] );
 		add_action( 'wp_ajax_fpf_close_' . $this->notice->get_notice_name(), [ $this, 'hide_admin_notice' ] );
 	}
 
@@ -50,7 +50,7 @@ class NoticeIntegration implements Hookable, HookablePluginDependant {
 			return;
 		}
 
-		add_filter( 'admin_notices', [ $this, 'load_admin_notice_template' ] );
+		add_action( 'admin_notices', [ $this, 'load_admin_notice_template' ] );
 		add_action( 'admin_enqueue_scripts', [ $this, 'load_styles_for_notice' ] );
 		add_action( 'admin_enqueue_scripts', [ $this, 'load_scripts_for_notice' ] );
 	}

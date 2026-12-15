@@ -2,7 +2,6 @@
 
 namespace VendorFPF\WPDesk\Tracker;
 
-use VendorFPF\WPDesk\PluginBuilder\Plugin\Hookable;
 use VendorFPF\WPDesk\View\Renderer\SimplePhpRenderer;
 use VendorFPF\WPDesk\View\Resolver\DirResolver;
 class OptInPage implements Hookable

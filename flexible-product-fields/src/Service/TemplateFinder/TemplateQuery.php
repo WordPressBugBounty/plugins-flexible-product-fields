@@ -67,7 +67,7 @@ class TemplateQuery {
 		$result = array_reduce(
 			$this->query->posts,
 			function ( array $carry, WP_Post $post ) {
-				$post->fields_meta  = $this->prepare_fields_meta( $post->ID ); /** @phpstan-ignore property.notFound */
+				$post->fields_meta  = $this->prepare_fields_meta( $post->ID );
 				$carry[ $post->ID ] = $post;
 				return $carry;
 			},
@@ -81,11 +81,11 @@ class TemplateQuery {
 
 	public function get_template_by_id( int $template_id ): ?WP_Post {
 		$post = \get_post( $template_id );
-		if ( ! $post || $post->post_type !== self::TEMPLATE_POST_TYPE ) {
+		if ( ! $post instanceof WP_Post || $post->post_type !== self::TEMPLATE_POST_TYPE ) {
 			return null;
 		}
 
-		$post->fields_meta = $this->prepare_fields_meta( $template_id ); /** @phpstan-ignore property.notFound */
+		$post->fields_meta = $this->prepare_fields_meta( $template_id );
 
 		return $post;
 	}

@@ -2,7 +2,6 @@
 
 namespace VendorFPF\WPDesk\Tracker;
 
-use VendorFPF\WPDesk\PluginBuilder\Plugin\Hookable;
 /**
  * Can add Plugin actions links: opt-in/opt-out to tracker.
  */

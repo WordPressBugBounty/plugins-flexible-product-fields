@@ -142,7 +142,7 @@ class FPF_Product {
 	 * @param WC_Product $product
 	 * @param bool|string $hook
 	 *
-	 * @return array<string, array<string, mixed>>
+	 * @return array<string, mixed>
 	 */
 	public function get_translated_fields_for_product( $product, $hook = false, ?BlockTemplateSettings $block_settings = null ): array {
 		if ( ! $product instanceof \WC_Product ) {
@@ -211,7 +211,7 @@ class FPF_Product {
 	 * @param WC_Product $product
 	 * @param bool|string $hook
 	 *
-	 * @return array<string, array<int, mixed>>
+	 * @return array<string, mixed>
 	 * @internal
 	 */
 	public function create_fields_for_product( $product, $hook, ?BlockTemplateSettings $block_settings = null ): array {

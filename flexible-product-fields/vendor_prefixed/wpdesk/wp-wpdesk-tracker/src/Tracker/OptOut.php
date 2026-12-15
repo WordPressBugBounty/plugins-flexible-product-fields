@@ -3,7 +3,6 @@
 namespace VendorFPF\WPDesk\Tracker;
 
 use VendorFPF\WPDesk\Notice\Notice;
-use VendorFPF\WPDesk\PluginBuilder\Plugin\Hookable;
 class OptOut implements Hookable
 {
     /**

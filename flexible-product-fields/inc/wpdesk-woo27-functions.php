@@ -22,11 +22,16 @@ function is_flexible_products_fields_pro_active() {
 
 
 if ( !function_exists( 'wpdesk__' ) ) {
+	/**
+	 * @param string $text
+	 * @param string $domain
+	 * @return string
+	 */
 	function wpdesk__( $text, $domain ) {
 		if ( function_exists( 'pll__' ) ) {
 			return pll__( $text );
 		}
-		return __( $text, $domain );
+		return translate( $text, $domain );
 	}
 }
 
@@ -46,7 +51,7 @@ if ( !function_exists( 'wpdesk_is_plugin_active' ) ) {
 			$active_plugins = array_merge( $active_plugins, get_site_option( 'active_sitewide_plugins', array() ) );
 		}
 
-		return in_array( $plugin_file, $active_plugins ) || array_key_exists( $plugin_file, $active_plugins );
+		return in_array( $plugin_file, $active_plugins, true ) || array_key_exists( $plugin_file, $active_plugins );
 	}
 }
 
@@ -86,7 +91,7 @@ if ( !function_exists( 'wpdesk_get_order_meta' ) ) {
 	function wpdesk_get_order_meta( $order, $meta_key, $single = false ) {
 		if ( version_compare( WC_VERSION, '2.7', '<' ) ) {
 			$load_order = false;
-			if ( in_array( $meta_key, array( 'order_date', 'customer_note' ) ) ) {
+			if ( in_array( $meta_key, array( 'order_date', 'customer_note' ), true ) ) {
 				$load_order = true;
 			}
 			if ( is_numeric( $order ) && ! $load_order ) {

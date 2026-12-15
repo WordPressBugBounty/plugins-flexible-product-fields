@@ -176,7 +176,8 @@ class TemplateArgs {
 
 				if ( in_array(
 					$field['type'],
-					[ RadioType::FIELD_TYPE, MultiCheckboxType::FIELD_TYPE, RadioImagesType::FIELD_TYPE, RadioColorsType::FIELD_TYPE, MultiImagesType::FIELD_TYPE ]
+					[ RadioType::FIELD_TYPE, MultiCheckboxType::FIELD_TYPE, RadioImagesType::FIELD_TYPE, RadioColorsType::FIELD_TYPE, MultiImagesType::FIELD_TYPE ],
+					true
 				) ) {
 					$args['options'][ $option_value ] .= sprintf(
 						' <span id="%1$s_%2$s_price">%3$s</span>',

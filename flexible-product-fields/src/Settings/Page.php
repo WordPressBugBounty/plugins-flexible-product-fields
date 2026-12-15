@@ -196,7 +196,7 @@ class Page implements Hookable, HookablePluginDependant {
 	public function load_assets_for_settings_page() {
 		global $current_screen;
 		if ( ! $current_screen
-			|| ! in_array( $current_screen->id, [ self::ADMIN_SCREEN_GROUPS, self::ADMIN_SCREEN_GROUP_EDIT, SupportPage::SCREEN_ID ] ) ) {
+			|| ! in_array( $current_screen->id, [ self::ADMIN_SCREEN_GROUPS, self::ADMIN_SCREEN_GROUP_EDIT, SupportPage::SCREEN_ID ], true ) ) {
 			return;
 		}
 

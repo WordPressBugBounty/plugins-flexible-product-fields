@@ -230,7 +230,7 @@ if ( ! class_exists( 'WPDesk_Flexible_Product_Fields_Tracker' ) ) {
 
 		public function wpdesk_tracker_notice_screens( $screens ) {
 			$current_screen = get_current_screen();
-			if ( in_array( $current_screen->id, [ 'fpf_fields', 'edit-fpf_fields' ] ) ) {
+			if ( in_array( $current_screen->id, [ 'fpf_fields', 'edit-fpf_fields' ], true ) ) {
 				$screens[] = $current_screen->id;
 			}
 			return $screens;

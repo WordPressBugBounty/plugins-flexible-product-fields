@@ -2,7 +2,6 @@
 
 namespace VendorFPF\WPDesk\Tracker;
 
-use VendorFPF\WPDesk\PluginBuilder\Plugin\Hookable;
 /**
  * Can enqueue assets.
  */

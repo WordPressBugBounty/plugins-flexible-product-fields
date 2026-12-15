@@ -334,9 +334,9 @@ class Flexible_Product_Fields_Plugin extends VendorFPF\WPDesk\PluginBuilder\Plug
 	/**
 	 * Add links to plugin on plugins page.
 	 *
-	 * @param array $links Links array.
+	 * @param array<string> $links Links array.
 	 *
-	 * @return array
+	 * @return array<string>
 	 */
 	public function links_filter( $links ) {
 		$plugin_links = [
